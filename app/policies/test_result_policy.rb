@@ -10,6 +10,10 @@ class TestResultPolicy < ApplicationPolicy
     match_account? && match_workspace?(record.system)
   end
 
+  def rule_tree?
+    show?
+  end
+
   def os_versions?
     true
   end
