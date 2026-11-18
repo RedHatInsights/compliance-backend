@@ -57,11 +57,18 @@ class ParseReportJob < ApplicationJob
     msg = error_message(exc)
     msg_with_values = "#{msg} \n #{JSON.pretty_generate(@msg_value)}"
     notify_payload_tracker(:error, msg_with_values)
+    notify_upload_failed(exc)
+    Rails.logger.error(msg_with_values)
+    Rails.logger.audit_fail("[#{@msg_value['org_id']}] #{msg}")
+  end
+
+  def notify_upload_failed(exc)
+    # There is no host to notify about once the system is missing or deleted
+    return if exc.is_a?(XccdfReportParser::SystemUnavailableError)
+
     ReportUploadFailed.deliver(system: System.find_by(id: @msg_value['id'], org_id: @msg_value['org_id']),
                                request_id: @msg_value['request_id'], error: notification_message(exc),
                                org_id: @msg_value['org_id'])
-    Rails.logger.error(msg_with_values)
-    Rails.logger.audit_fail("[#{@msg_value['org_id']}] #{msg}")
   end
 
   def error_message(exc)
