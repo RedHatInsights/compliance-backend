@@ -19,7 +19,7 @@ generate-rpm-lockfile: ubi.repo rpms.in.yaml
 	rpm-lockfile-prototype --bare rpms.in.yaml --outfile rpms.lock.yaml
 
 # Copy Cargo.toml and Cargo.lock from the prometheus-client-mmap gem into
-# .hermetic_builds/cargo/ so Cachi2 can pre-fetch the required Rust crates.
+# .hermetic_builds/cargo/ so Hermeto can pre-fetch the required Rust crates.
 # Run this after upgrading prometheus-client-mmap in Gemfile.lock.
 update-cargo-lockfile:
 	GEM=$$(bundle show prometheus-client-mmap)/ext/fast_mmaped_file_rs && \
