@@ -32,13 +32,13 @@ ENV CFLAGS="-march=x86-64-v2" CXXFLAGS="-march=x86-64-v2"
 
 COPY ./.gemrc.prod /etc/gemrc
 COPY ./Gemfile.lock ./Gemfile /opt/app-root/src/
-COPY ./.hermetic_builds/cargo/config.toml .hermetic_builds/cargo/config.toml
+COPY ./.hermetic_builds/cargo/.cargo/config.toml .hermetic_builds/cargo/.cargo/config.toml
 
 RUN microdnf install --nodocs -y $deps $devDeps $extras                                                   && \
     chmod +t /tmp                                                                                         && \
     ( [[ $HERMETIC == "true" ]] || gem update --system -N --install-dir=/usr/share/gems --bindir /usr/bin ) && \
     ( [[ $HERMETIC == "true" ]] || gem install bundler )                                                    && \
-    ( [[ $HERMETIC != "true" ]] || (mkdir -p .cargo && cp .hermetic_builds/cargo/config.toml .cargo/config.toml) ) && \
+    ( [[ $HERMETIC != "true" ]] || (mkdir -p .cargo && cp .hermetic_builds/cargo/.cargo/config.toml .cargo/config.toml) ) && \
     ( [[ $prod != "true" ]] || bundle config set --local without 'development test' )                     && \
     ( [[ $prod != "true" ]] || bundle config set --local deployment 'true' )                              && \
     ( [[ $prod != "true" ]] || bundle config set --local path './.bundle' )                               && \

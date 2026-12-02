@@ -1,8 +1,8 @@
 # Hermetic Builds
 
 The existing Konflux pipelines (`.tekton/compliance-backend-*.yaml`) run with
-`hermetic: true`, meaning Cachi2 pre-fetches all dependencies before the build
-starts and network access is blocked during the build itself.
+`hermetic: true`, meaning Hermeto pre-fetches all dependencies before the
+build starts and network access is blocked during the build itself.
 
 ## Prerequisites
 
@@ -36,14 +36,22 @@ Cargo must be told to use those vendored crates instead of reaching
 replace-with = "vendored-sources"
 
 [source.vendored-sources]
-directory = "/cachi2/output/deps/cargo"
+directory = "/prefetch/output/deps/cargo/.hermetic_builds/cargo"
 ```
 
-This file is stored at `.hermetic_builds/cargo/config.toml` and copied
-unconditionally into the build stage. When `HERMETIC == "true"`, the `RUN`
-instruction copies it to `.cargo/config.toml` where cargo reads it.
-Non-hermetic builds carry the file in the image but cargo never sees it at
-that path.
+The file is stored at `.hermetic_builds/cargo/.cargo/config.toml`. The
+committed copy is only a placeholder: during prefetch, Hermeto rewrites it
+(overwriting whatever is committed) to point at the crates it vendored, so
+the build does not depend on the path in this repository being up to date.
+
+Prefetched content is exposed to the build under `/prefetch/output`, with
+the vendored crates of each cargo project in its own subdirectory named
+after the `prefetch-input` path (`deps/cargo/.hermetic_builds/cargo/` here).
+
+The Dockerfile copies the file unconditionally into the build stage. When
+`HERMETIC == "true"`, the `RUN` instruction installs it as
+`.cargo/config.toml` where cargo reads it. Non-hermetic builds carry the file
+in the image but cargo never sees it at that path.
 
 ## Regenerating the RPM lock file
 
@@ -93,7 +101,7 @@ Commit the updated files alongside `Gemfile.lock`.
   repo setup.
 
 - **Bundler** — `gem install bundler` is not run; bundler 2.5.22 is provided by
-  the `rubygem-bundler` RPM. Cachi2 sets `BUNDLE_MIRROR__ALL` to a local gem
+  the `rubygem-bundler` RPM. Hermeto sets `BUNDLE_MIRROR__ALL` to a local gem
   mirror so the auto-switch to the version in `BUNDLED WITH` resolves without
   network access.
 
