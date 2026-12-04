@@ -16,14 +16,6 @@ class SsgConfigDownloader
       File.read(ssg_ansible_tasks_file)
     end
 
-    def ssg_ds_checksum
-      Digest::MD5.file(ssg_ds_file).hexdigest
-    end
-
-    def ssg_ansible_tasks_checksum
-      Digest::MD5.file(ssg_ansible_tasks_file).hexdigest
-    end
-
     def update_ssg_ds
       ssg_content = load_ssg_content
       ssg_content && File.open(DS_FILE_PATH, 'w') do |f|
