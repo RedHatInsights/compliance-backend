@@ -49,6 +49,16 @@ describe TestResultPolicy do
         expect { Pundit.authorize(user, item, :show?) }.to raise_error(Pundit::NotAuthorizedError)
       end
     end
+
+    it 'authorizes the rule_tree action' do
+      items.each do |item|
+        expect(Pundit.authorize(user, item, :rule_tree?)).to be_truthy
+      end
+
+      TestResult.where.not(id: items.map(&:id)).find_each do |item|
+        expect { Pundit.authorize(user, item, :rule_tree?) }.to raise_error(Pundit::NotAuthorizedError)
+      end
+    end
   end
 
   context 'group-level access' do
@@ -97,6 +107,16 @@ describe TestResultPolicy do
         expect { Pundit.authorize(user, item, :show?) }.to raise_error(Pundit::NotAuthorizedError)
       end
     end
+
+    it 'authorizes the rule_tree action' do
+      items.each do |item|
+        expect(Pundit.authorize(user, item, :rule_tree?)).to be_truthy
+      end
+
+      TestResult.where.not(id: items.map(&:id)).find_each do |item|
+        expect { Pundit.authorize(user, item, :rule_tree?) }.to raise_error(Pundit::NotAuthorizedError)
+      end
+    end
   end
 
   context 'ungrouped access' do
@@ -140,6 +160,16 @@ describe TestResultPolicy do
 
       TestResult.where.not(id: items.map(&:id)).find_each do |item|
         expect { Pundit.authorize(user, item, :show?) }.to raise_error(Pundit::NotAuthorizedError)
+      end
+    end
+
+    it 'authorizes the rule_tree action' do
+      items.each do |item|
+        expect(Pundit.authorize(user, item, :rule_tree?)).to be_truthy
+      end
+
+      TestResult.where.not(id: items.map(&:id)).find_each do |item|
+        expect { Pundit.authorize(user, item, :rule_tree?) }.to raise_error(Pundit::NotAuthorizedError)
       end
     end
   end
