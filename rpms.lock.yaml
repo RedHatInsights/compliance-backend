@@ -200,13 +200,13 @@ arches:
     name: go-srpm-macros
     evr: 3.8.0-1.el10
     sourcerpm: go-rpm-macros-3.8.0-1.el10.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/appstream/os/Packages/k/kernel-headers-6.12.0-264.22.1.el10_3.x86_64.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/appstream/os/Packages/k/kernel-headers-6.12.0-264.24.1.el10_3.x86_64.rpm
     repoid: ubi-10-for-x86_64-appstream-rpms
-    size: 3604509
-    checksum: sha256:395e8878f60267e90eb4dde543202fe9d95a5dc7909e49907766e2d88824dff2
+    size: 3611797
+    checksum: sha256:ca1116371b3ad9c6bff73c98d929de754c0d6a971635a2ab42e8d9af688dee23
     name: kernel-headers
-    evr: 6.12.0-264.22.1.el10_3
-    sourcerpm: kernel-6.12.0-264.22.1.el10_3.src.rpm
+    evr: 6.12.0-264.24.1.el10_3
+    sourcerpm: kernel-6.12.0-264.24.1.el10_3.src.rpm
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/appstream/os/Packages/k/kernel-srpm-macros-1.0-29.el10.noarch.rpm
     repoid: ubi-10-for-x86_64-appstream-rpms
     size: 15292
@@ -277,13 +277,13 @@ arches:
     name: libxkbcommon
     evr: 1.7.0-4.el10
     sourcerpm: libxkbcommon-1.7.0-4.el10.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/appstream/os/Packages/l/libzstd-devel-1.5.5-9.el10.x86_64.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/appstream/os/Packages/l/libzstd-devel-1.5.5-9.el10_3.1.x86_64.rpm
     repoid: ubi-10-for-x86_64-appstream-rpms
-    size: 54290
-    checksum: sha256:32221508cb051ea4425b083abaa53990ce717f085ee5da930a2ecf98bdd732ab
+    size: 57572
+    checksum: sha256:45ed84449d4fcb64850cfd0fe84abbad33612018181bf40f6f51407f851cffd2
     name: libzstd-devel
-    evr: 1.5.5-9.el10
-    sourcerpm: zstd-1.5.5-9.el10.src.rpm
+    evr: 1.5.5-9.el10_3.1
+    sourcerpm: zstd-1.5.5-9.el10_3.1.src.rpm
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/appstream/os/Packages/l/llvm-22.1.8-1.el10.x86_64.rpm
     repoid: ubi-10-for-x86_64-appstream-rpms
     size: 24161764
@@ -1250,13 +1250,13 @@ arches:
     name: gdbm-libs
     evr: 1:1.23-12.el10_0
     sourcerpm: gdbm-1.23-12.el10_0.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/os/Packages/g/glib2-2.80.4-22.el10_3.23.x86_64.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/os/Packages/g/glib2-2.80.4-22.el10_3.24.x86_64.rpm
     repoid: ubi-10-for-x86_64-baseos-rpms
-    size: 3200861
-    checksum: sha256:30554e5e18eee04940510593b46fcc321a9ea19058cc039545ba321d60833c47
+    size: 3201288
+    checksum: sha256:22c79e5ef16bc6461a4ec2e2e7244b11001074a81f86e9b3632b9e6893d9719a
     name: glib2
-    evr: 2.80.4-22.el10_3.23
-    sourcerpm: glib2-2.80.4-22.el10_3.23.src.rpm
+    evr: 2.80.4-22.el10_3.24
+    sourcerpm: glib2-2.80.4-22.el10_3.24.src.rpm
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/os/Packages/g/glibc-2.39-147.el10_3.x86_64.rpm
     repoid: ubi-10-for-x86_64-baseos-rpms
     size: 2207810
@@ -1677,13 +1677,13 @@ arches:
     name: libyaml
     evr: 0.2.5-16.el10
     sourcerpm: libyaml-0.2.5-16.el10.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/os/Packages/l/libzstd-1.5.5-9.el10.x86_64.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/os/Packages/l/libzstd-1.5.5-9.el10_3.1.x86_64.rpm
     repoid: ubi-10-for-x86_64-baseos-rpms
-    size: 300621
-    checksum: sha256:1ec63cdb7301033f1913018e9752d69befd7243854e851f15083e9ffc1d16ee6
+    size: 305209
+    checksum: sha256:23ecef2a0a2ab153251f5aa215de03f0cff3f0f497535ec520aabc4bd12167d7
     name: libzstd
-    evr: 1.5.5-9.el10
-    sourcerpm: zstd-1.5.5-9.el10.src.rpm
+    evr: 1.5.5-9.el10_3.1
+    sourcerpm: zstd-1.5.5-9.el10_3.1.src.rpm
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/os/Packages/l/lua-libs-5.4.8-1.el10.x86_64.rpm
     repoid: ubi-10-for-x86_64-baseos-rpms
     size: 140150
