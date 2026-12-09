@@ -3,6 +3,8 @@ services:
   kafka:
     # Kafka advertises its host listener to external clients, so its published
     # host port must be known before Compose starts the container.
+    # ${KAFKA_HOST_PORT-29092} defaults only when unset; an explicit empty value
+    # produces an invalid advertised listener.
     image: docker.io/confluentinc/cp-kafka
     platform: linux/amd64
     ports:
