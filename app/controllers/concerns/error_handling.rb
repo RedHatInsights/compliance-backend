@@ -19,6 +19,11 @@ module ErrorHandling
       render_error error.message, status: :forbidden
     end
 
+    rescue_from KesselBuilder::TokenError do |error|
+      logger.error "#{error.message} (#{error.class})"
+      render_error 'Failed to authenticate with an upstream service', status: :bad_gateway
+    end
+
     rescue_from ActiveRecord::RecordNotFound do |error|
       logger.info "#{error.message} (#{error.class})"
       render_error "#{error.model} not found with ID #{error.id}",
