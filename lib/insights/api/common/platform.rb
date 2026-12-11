@@ -20,12 +20,13 @@ module Insights
           ]
         }.freeze
 
-        def self.connection
+        def self.connection(ca_file: nil)
           faraday = Faraday.new do |f|
             f.response :raise_error
             f.request :retry, RETRY_OPTIONS
             f.adapter Faraday.default_adapter # this must be the last middleware
             f.ssl[:verify] = Rails.env.production?
+            f.ssl[:ca_file] = ca_file if ca_file
             f.basic_auth(*BASIC_AUTH) if BASIC_AUTH[0].present?
           end
           faraday
