@@ -136,6 +136,7 @@ services:
       - DEVELOPMENT=False
       - BYPASS_BOP_VERIFICATION=True
       - IT_BYPASS_TOKEN_VALIDATION=True
+      - DJANGO_SECRET_KEY=insecure-local-development-key
     depends_on:
       build-rbac-db:
         condition: service_completed_successfully
@@ -163,6 +164,7 @@ services:
       - TENANT_PARALLEL_MIGRATION_CHUNKS=2
       - ACCESS_CACHE_CONNECT_SIGNALS=False
       - MAX_SEED_THREADS=2
+      - DJANGO_SECRET_KEY=insecure-local-development-key
     depends_on:
       db:
         condition: service_healthy
