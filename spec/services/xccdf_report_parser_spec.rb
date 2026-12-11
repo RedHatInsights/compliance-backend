@@ -15,6 +15,22 @@ RSpec.describe XccdfReportParser do
   end
   let(:parser) { described_class.new(report_contents, message) }
 
+  describe 'initialization' do
+    it 'normalizes a missing or soft-deleted system lookup to SystemUnavailableError' do
+      expect(System).to receive(:find).with(system.id).and_raise(ActiveRecord::RecordNotFound)
+
+      expect { described_class.new(report_contents, message) }
+        .to raise_error(described_class::SystemUnavailableError)
+    end
+
+    it 'does not normalize unrelated system lookup errors' do
+      expect(System).to receive(:find).with(system.id).and_raise(ActiveRecord::StatementInvalid)
+
+      expect { described_class.new(report_contents, message) }
+        .to raise_error(ActiveRecord::StatementInvalid)
+    end
+  end
+
   describe '#extracted_xml' do
     it 'stores the extracted report used for parsing' do
       expect(parser.extracted_xml).to eq(XccdfReportExtractor.extract(report_contents))
@@ -146,16 +162,50 @@ RSpec.describe XccdfReportParser do
 
   describe '#persist!' do
     before do
+      parser
       allow(parser).to receive(:save_all_test_result_info)
-      allow(System).to receive(:transaction).and_yield
+    end
+
+    it 'locks the live system row before saving test result info' do
+      queries = []
+      collector = ->(*, payload) { queries << payload[:sql] }
+      expect(parser).to receive(:save_all_test_result_info) do
+        expect(queries).to include(a_string_matching(/FOR UPDATE OF systems/))
+      end
+
+      ActiveSupport::Notifications.subscribed(collector, 'sql.active_record') { parser.persist! }
     end
 
     it 'saves the test result info inside a transaction' do
-      parser.persist!
+      expect(System).to receive(:transaction).and_call_original
+      expect(parser).to receive(:save_all_test_result_info)
 
-      expect(System).to have_received(:transaction)
-      expect(parser).to have_received(:save_all_test_result_info)
+      parser.persist!
     end
+
+    context 'when the system has been soft-deleted' do
+      before { system.update!(deleted_at: Time.current) }
+
+      it 'raises SystemUnavailableError without saving report rows' do
+        expect(parser).not_to receive(:save_all_test_result_info)
+
+        expect { parser.persist! }.to raise_error(described_class::SystemUnavailableError)
+      end
+    end
+
+    context 'when the system no longer exists' do
+      before { System.unscoped.where(id: system.id).delete_all }
+
+      it 'raises SystemUnavailableError without saving report rows' do
+        expect(parser).not_to receive(:save_all_test_result_info)
+
+        expect { parser.persist! }.to raise_error(described_class::SystemUnavailableError)
+      end
+    end
+  end
+
+  it 'includes SystemUnavailableError in the errors handled by ParseReportJob' do
+    expect(described_class::ERRORS).to include(described_class::SystemUnavailableError)
   end
 
   describe '#check_for_missing_tailored_profile after an OS minor upgrade' do
