@@ -21,6 +21,11 @@ module Api
                     type: :string,
                     enum: ['rule_group']
                   },
+                  title: {
+                    type: :string,
+                    examples: ['Set Lockouts for Failed Password Attempt'],
+                    description: 'Short title of the Rule Group'
+                  },
                   children: ref_schema('rule_tree')
                 }
               },

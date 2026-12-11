@@ -58,14 +58,17 @@ describe SecurityGuide do
         {
           type: :rule_group,
           id: g1.id,
+          title: g1.title,
           children: [
             {
               type: :rule_group,
               id: g2.id,
+              title: g2.title,
               children: [
                 {
                   type: :rule_group,
                   id: g3.id,
+                  title: g3.title,
                   children: [
                     {
                       type: :rule,
@@ -76,6 +79,7 @@ describe SecurityGuide do
                 {
                   type: :rule_group,
                   id: g4.id,
+                  title: g4.title,
                   children: []
                 },
                 {

@@ -56,11 +56,19 @@ describe ProfilesController do
       let(:item) { FactoryBot.create(:profile, rule_count: 5) }
       let(:parent) { item.security_guide }
 
+      let(:group_nodes) do
+        lambda do |nodes|
+          nodes.select { |n| n['type'] == 'rule_group' }.flat_map { |n| [n, *group_nodes.call(n['children'])] }
+        end
+      end
+
       it 'calls the rule tree on the model' do
         get :rule_tree, params: { id: item.id, security_guide_id: parent.id, parents: %i[security_guide] }
 
         expect(response).to have_http_status :ok
         expect(response.parsed_body).not_to be_empty
+        expect(group_nodes.call(response.parsed_body)).not_to be_empty
+        expect(group_nodes.call(response.parsed_body)).to all(include('title' => be_present))
       end
     end
   end

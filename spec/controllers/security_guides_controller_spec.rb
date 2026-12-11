@@ -44,11 +44,19 @@ describe SecurityGuidesController do
   describe 'GET rule_tree' do
     let(:item) { FactoryBot.create(:security_guide, rule_count: 5) }
 
+    let(:group_nodes) do
+      lambda do |nodes|
+        nodes.select { |n| n['type'] == 'rule_group' }.flat_map { |n| [n, *group_nodes.call(n['children'])] }
+      end
+    end
+
     it 'calls the rule tree on the model' do
       get :rule_tree, params: { id: item.id }
 
       expect(response).to have_http_status :ok
       expect(response.parsed_body).not_to be_empty
+      expect(group_nodes.call(response.parsed_body)).not_to be_empty
+      expect(group_nodes.call(response.parsed_body)).to all(include('title' => be_present))
     end
   end
 end
