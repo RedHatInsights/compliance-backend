@@ -200,13 +200,13 @@ arches:
     name: go-srpm-macros
     evr: 3.8.0-1.el10
     sourcerpm: go-rpm-macros-3.8.0-1.el10.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/appstream/os/Packages/k/kernel-headers-6.12.0-264.24.1.el10_3.x86_64.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/appstream/os/Packages/k/kernel-headers-6.12.0-264.25.1.el10_3.x86_64.rpm
     repoid: ubi-10-for-x86_64-appstream-rpms
-    size: 3611797
-    checksum: sha256:ca1116371b3ad9c6bff73c98d929de754c0d6a971635a2ab42e8d9af688dee23
+    size: 3624289
+    checksum: sha256:2faa9973b287eee3a1fe471fffbcfdadc0a4c0daba3a274b42f32ade855724f0
     name: kernel-headers
-    evr: 6.12.0-264.24.1.el10_3
-    sourcerpm: kernel-6.12.0-264.24.1.el10_3.src.rpm
+    evr: 6.12.0-264.25.1.el10_3
+    sourcerpm: kernel-6.12.0-264.25.1.el10_3.src.rpm
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/appstream/os/Packages/k/kernel-srpm-macros-1.0-29.el10.noarch.rpm
     repoid: ubi-10-for-x86_64-appstream-rpms
     size: 15292
