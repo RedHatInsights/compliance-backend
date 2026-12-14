@@ -69,6 +69,28 @@ describe ApplicationController do
     end
   end
 
+  describe 'KesselBuilder::TokenError handling' do
+    let(:detail) { "Failed to fetch service token: #{Faker::Internet.url}" }
+
+    controller do
+      skip_around_action :authenticate_user
+
+      def index
+        raise KesselBuilder::TokenError, params[:detail]
+      end
+    end
+
+    it 'logs the detail and renders a generic 502' do
+      expect(controller.logger).to receive(:error).with(/#{Regexp.escape(detail)}/)
+
+      get :index, params: { detail: detail }
+
+      expect(response).to have_http_status :bad_gateway
+      expect(response.parsed_body['errors']).to eq(['Failed to authenticate with an upstream service'])
+      expect(response.body).not_to include(detail)
+    end
+  end
+
   describe 'audit_success' do
     let(:message) { 'msg' }
     it 'calls Rails.logger.audit_success' do
