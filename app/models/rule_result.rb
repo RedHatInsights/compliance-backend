@@ -65,10 +65,12 @@ class RuleResult < ApplicationRecord
     }
   end
 
-  searchable_by :rule_group_id, %i[eq] do |_key, _op, val|
+  searchable_by :rule_group_id, %i[eq in] do |_key, op, val|
+    bind = op == 'IN' ? '(?)' : '?'
+
     {
-      conditions: 'rule.rule_group_id = ?',
-      parameter: [val]
+      conditions: "rule.rule_group_id #{op} #{bind}",
+      parameter: [val.split(',')]
     }
   end
 
