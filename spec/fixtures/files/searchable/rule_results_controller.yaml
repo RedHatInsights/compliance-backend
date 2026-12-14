@@ -213,6 +213,20 @@
         :test_result_id: ${test_result_id}
         :rule_id: ${rule_2.id}
   :query: rule_group_id = ${rule_1.rule_group_id}
+- :name: "in search by rule_group_id"
+  :entities:
+    :found:
+      - :factory: rule_result
+        :test_result_id: ${test_result_id}
+        :rule_id: ${rule_1.id}
+      - :factory: rule_result
+        :test_result_id: ${test_result_id}
+        :rule_id: ${rule_2.id}
+    :not_found:
+      - :factory: rule_result
+        :test_result_id: ${test_result_id}
+        :rule_id: ${rule_3.id}
+  :query: rule_group_id ^ (${rule_1.rule_group_id} ${rule_2.rule_group_id})
 
 - :name: "equality search by identifier_label"
   :entities:
