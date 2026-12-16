@@ -200,13 +200,13 @@ arches:
     name: go-srpm-macros
     evr: 3.8.0-1.el10
     sourcerpm: go-rpm-macros-3.8.0-1.el10.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/appstream/os/Packages/k/kernel-headers-6.12.0-264.24.1.el10_3.x86_64.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/appstream/os/Packages/k/kernel-headers-6.12.0-264.27.1.el10_3.x86_64.rpm
     repoid: ubi-10-for-x86_64-appstream-rpms
-    size: 3611797
-    checksum: sha256:ca1116371b3ad9c6bff73c98d929de754c0d6a971635a2ab42e8d9af688dee23
+    size: 3675361
+    checksum: sha256:09ef1204cb41f7f149926174ea3e142b8e38204b02211d9b4c06b7b2e77dc242
     name: kernel-headers
-    evr: 6.12.0-264.24.1.el10_3
-    sourcerpm: kernel-6.12.0-264.24.1.el10_3.src.rpm
+    evr: 6.12.0-264.27.1.el10_3
+    sourcerpm: kernel-6.12.0-264.27.1.el10_3.src.rpm
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/appstream/os/Packages/k/kernel-srpm-macros-1.0-29.el10.noarch.rpm
     repoid: ubi-10-for-x86_64-appstream-rpms
     size: 15292
@@ -1117,13 +1117,13 @@ arches:
     name: cyrus-sasl-lib
     evr: 2.1.28-30.el10_2
     sourcerpm: cyrus-sasl-2.1.28-30.el10_2.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/os/Packages/d/dbus-1.14.10-6.el10.x86_64.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/os/Packages/d/dbus-1.14.10-6.el10_3.1.x86_64.rpm
     repoid: ubi-10-for-x86_64-baseos-rpms
-    size: 10413
-    checksum: sha256:b24bb4745fa104eb25945b0c48c000c4e9e18ced579a08531c39f20f8aa9fadc
+    size: 10481
+    checksum: sha256:e8fab2a13e75b4e076af66d82ea28bd4c7694d8ac95906b32aa0ac00000dbdf9
     name: dbus
-    evr: 1:1.14.10-6.el10
-    sourcerpm: dbus-1.14.10-6.el10.src.rpm
+    evr: 1:1.14.10-6.el10_3.1
+    sourcerpm: dbus-1.14.10-6.el10_3.1.src.rpm
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/os/Packages/d/dbus-broker-36-5.el10_3.x86_64.rpm
     repoid: ubi-10-for-x86_64-baseos-rpms
     size: 184687
@@ -1131,13 +1131,13 @@ arches:
     name: dbus-broker
     evr: 36-5.el10_3
     sourcerpm: dbus-broker-36-5.el10_3.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/os/Packages/d/dbus-common-1.14.10-6.el10.noarch.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/os/Packages/d/dbus-common-1.14.10-6.el10_3.1.noarch.rpm
     repoid: ubi-10-for-x86_64-baseos-rpms
-    size: 20975
-    checksum: sha256:812383887c7d229433305fad911ca83e7771a841813e2399f6804fe70bc118aa
+    size: 21017
+    checksum: sha256:79fb95ec951146feb65576e56a379880289a048784bd9d98ce7b48a9b4bf6b08
     name: dbus-common
-    evr: 1:1.14.10-6.el10
-    sourcerpm: dbus-1.14.10-6.el10.src.rpm
+    evr: 1:1.14.10-6.el10_3.1
+    sourcerpm: dbus-1.14.10-6.el10_3.1.src.rpm
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/os/Packages/d/device-mapper-1.02.215-3.el10.x86_64.rpm
     repoid: ubi-10-for-x86_64-baseos-rpms
     size: 158644
@@ -1194,13 +1194,13 @@ arches:
     name: elfutils-libs
     evr: 0.195-1.el10
     sourcerpm: elfutils-0.195-1.el10.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/os/Packages/e/expat-2.7.3-2.el10_3.8.x86_64.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/os/Packages/e/expat-2.7.3-2.el10_3.11.x86_64.rpm
     repoid: ubi-10-for-x86_64-baseos-rpms
-    size: 134235
-    checksum: sha256:6986a1d442981bb2ab7c17478dc5ecfba71ec3f484799e7e27f316c07a03b1ec
+    size: 134880
+    checksum: sha256:54cf706028d514ed1ecc0558dfd8d3fbafceee104139fdc0cb7dd20ecf24075b
     name: expat
-    evr: 2.7.3-2.el10_3.8
-    sourcerpm: expat-2.7.3-2.el10_3.8.src.rpm
+    evr: 2.7.3-2.el10_3.11
+    sourcerpm: expat-2.7.3-2.el10_3.11.src.rpm
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/os/Packages/f/file-5.45-12.el10.x86_64.rpm
     repoid: ubi-10-for-x86_64-baseos-rpms
     size: 55468
