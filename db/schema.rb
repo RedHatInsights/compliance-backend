@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_04_150001) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_11_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "dblink"
   enable_extension "pgcrypto"
@@ -283,6 +283,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_04_150001) do
     t.index ["ref_id", "security_guide_id"], name: "index_rules_on_ref_id_and_security_guide_id", unique: true
     t.index ["ref_id"], name: "index_rules_on_ref_id"
     t.index ["references"], name: "index_rules_on_references", opclass: :jsonb_path_ops, using: :gin
+    t.index ["rule_group_id"], name: "index_rules_on_rule_group_id"
     t.index ["severity"], name: "index_rules_on_severity"
     t.index ["upstream"], name: "index_rules_on_upstream"
   end
