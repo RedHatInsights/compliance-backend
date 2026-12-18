@@ -200,13 +200,13 @@ arches:
     name: go-srpm-macros
     evr: 3.8.0-1.el10
     sourcerpm: go-rpm-macros-3.8.0-1.el10.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/appstream/os/Packages/k/kernel-headers-6.12.0-264.27.1.el10_3.x86_64.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/appstream/os/Packages/k/kernel-headers-6.12.0-264.28.1.el10_3.x86_64.rpm
     repoid: ubi-10-for-x86_64-appstream-rpms
-    size: 3675361
-    checksum: sha256:09ef1204cb41f7f149926174ea3e142b8e38204b02211d9b4c06b7b2e77dc242
+    size: 3686421
+    checksum: sha256:c4f5857a221f633a021baa2fe38248c23f7fb22dddb565a80a515e3dfc2991be
     name: kernel-headers
-    evr: 6.12.0-264.27.1.el10_3
-    sourcerpm: kernel-6.12.0-264.27.1.el10_3.src.rpm
+    evr: 6.12.0-264.28.1.el10_3
+    sourcerpm: kernel-6.12.0-264.28.1.el10_3.src.rpm
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/appstream/os/Packages/k/kernel-srpm-macros-1.0-29.el10.noarch.rpm
     repoid: ubi-10-for-x86_64-appstream-rpms
     size: 15292
@@ -1663,13 +1663,13 @@ arches:
     name: libxcrypt
     evr: 4.4.36-10.el10
     sourcerpm: libxcrypt-4.4.36-10.el10.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/os/Packages/l/libxml2-2.12.5-15.el10_3.2.x86_64.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/os/Packages/l/libxml2-2.12.5-15.el10_3.3.x86_64.rpm
     repoid: ubi-10-for-x86_64-baseos-rpms
-    size: 715339
-    checksum: sha256:feb08ac4cb71c51dec6a0f94dd1897d5fc0483aff23ade91a1f1216f15fc5833
+    size: 715730
+    checksum: sha256:8cd4dac69eb621991e67afcc659292bc03bf9083bd1804ee2629b5ffb3767ec0
     name: libxml2
-    evr: 2.12.5-15.el10_3.2
-    sourcerpm: libxml2-2.12.5-15.el10_3.2.src.rpm
+    evr: 2.12.5-15.el10_3.3
+    sourcerpm: libxml2-2.12.5-15.el10_3.3.src.rpm
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/os/Packages/l/libyaml-0.2.5-16.el10.x86_64.rpm
     repoid: ubi-10-for-x86_64-baseos-rpms
     size: 65685
