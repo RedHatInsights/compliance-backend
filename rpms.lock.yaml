@@ -1957,13 +1957,13 @@ arches:
     name: setup
     evr: 2.14.5-7.el10
     sourcerpm: setup-2.14.5-7.el10.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/os/Packages/s/shadow-utils-4.15.0-13.el10.x86_64.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/os/Packages/s/shadow-utils-4.15.0-13.el10_3.1.x86_64.rpm
     repoid: ubi-10-for-x86_64-baseos-rpms
-    size: 1413886
-    checksum: sha256:a3e7f56647fae40a6a5030d6a368148906ed60511754dbebe9427c4bb4f587ee
+    size: 1418374
+    checksum: sha256:cb16c8e32b97e7d4fb8903267b5857de671dad89aead8e1027702cc3b681c01b
     name: shadow-utils
-    evr: 2:4.15.0-13.el10
-    sourcerpm: shadow-utils-4.15.0-13.el10.src.rpm
+    evr: 2:4.15.0-13.el10_3.1
+    sourcerpm: shadow-utils-4.15.0-13.el10_3.1.src.rpm
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/os/Packages/s/shared-mime-info-2.3-8.el10.x86_64.rpm
     repoid: ubi-10-for-x86_64-baseos-rpms
     size: 613735
