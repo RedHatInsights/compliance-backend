@@ -18,6 +18,7 @@ describe Searchable do
     it 'allows operators declared for an ext_method (block) field' do
       expect { TestResult.validate_search_operators!('failed_rule_severity = low') }.not_to raise_error
       expect { TestResult.validate_search_operators!('failed_rule_severity ^ (high medium)') }.not_to raise_error
+      expect { RuleResult.validate_search_operators!('rule_group_id ^ (one two)') }.not_to raise_error
     end
 
     it 'rejects operators not declared for an ext_method (block) field' do
