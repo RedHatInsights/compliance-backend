@@ -200,13 +200,13 @@ arches:
     name: go-srpm-macros
     evr: 3.8.0-1.el10
     sourcerpm: go-rpm-macros-3.8.0-1.el10.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/appstream/os/Packages/k/kernel-headers-6.12.0-264.28.1.el10_3.x86_64.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/appstream/os/Packages/k/kernel-headers-6.12.0-264.29.1.el10_3.x86_64.rpm
     repoid: ubi-10-for-x86_64-appstream-rpms
-    size: 3686421
-    checksum: sha256:c4f5857a221f633a021baa2fe38248c23f7fb22dddb565a80a515e3dfc2991be
+    size: 3697073
+    checksum: sha256:5661e22ffb47e54142f890b7ef17c74c0691782e69eb7a6d97a13254953c57a9
     name: kernel-headers
-    evr: 6.12.0-264.28.1.el10_3
-    sourcerpm: kernel-6.12.0-264.28.1.el10_3.src.rpm
+    evr: 6.12.0-264.29.1.el10_3
+    sourcerpm: kernel-6.12.0-264.29.1.el10_3.src.rpm
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/appstream/os/Packages/k/kernel-srpm-macros-1.0-29.el10.noarch.rpm
     repoid: ubi-10-for-x86_64-appstream-rpms
     size: 15292
@@ -1971,13 +1971,13 @@ arches:
     name: shared-mime-info
     evr: 2.3-8.el10
     sourcerpm: shared-mime-info-2.3-8.el10.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/os/Packages/s/sqlite-libs-3.46.1-7.el10_3.x86_64.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/os/Packages/s/sqlite-libs-3.46.1-8.el10_3.x86_64.rpm
     repoid: ubi-10-for-x86_64-baseos-rpms
-    size: 768797
-    checksum: sha256:101ee400f1353eb8df844fe41487a0dbee0dfc1b2fc31a63cebc68db916c5e60
+    size: 768985
+    checksum: sha256:3f7ad532245bdd4404b74a54685bdb3dcb7699095e3a0c787267afb1a0890109
     name: sqlite-libs
-    evr: 3.46.1-7.el10_3
-    sourcerpm: sqlite-3.46.1-7.el10_3.src.rpm
+    evr: 3.46.1-8.el10_3
+    sourcerpm: sqlite-3.46.1-8.el10_3.src.rpm
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/os/Packages/s/systemd-257-33.el10.x86_64.rpm
     repoid: ubi-10-for-x86_64-baseos-rpms
     size: 6088250
