@@ -20,7 +20,7 @@ jobs:
             microdnf repoquery ruby --info | grep Version | awk '{ print \$3 }' | head -1 > .ruby-version;
             cat .ruby-version" > .ruby-version
       - name: Open or update pull request if Ruby version changed
-        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
+        uses: peter-evans/create-pull-request@e5b5aa8e18f676760a46ca8f5678522165749f77 # v8.1.5
         with:
           title: 'chore(devel): update .ruby-version'
           branch: automation/ruby-version
@@ -39,7 +39,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Setup Ruby and install gems
-        uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+        uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1.353.0
         with:
           bundler-cache: true
           bundler: latest
@@ -54,7 +54,7 @@ jobs:
           bundle config set frozen false
           bundle update --bundler="${version}"
       - name: Open or update pull request if Bundler version changed
-        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
+        uses: peter-evans/create-pull-request@e5b5aa8e18f676760a46ca8f5678522165749f77 # v8.1.5
         with:
           title: 'chore(deps): update bundler version'
           branch: automation/bundler-version

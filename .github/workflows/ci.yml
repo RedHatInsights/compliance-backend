@@ -29,7 +29,7 @@ jobs:
     #  with:
     #    definition-file: swagger/v2/openapi.json
     - name: Setup Ruby and install gems
-      uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+      uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1.353.0
       env:
         BUNDLE_JOBS: 4
       with:
@@ -86,7 +86,7 @@ jobs:
       with:
         persist-credentials: false
     - name: Setup Ruby and install gems
-      uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+      uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1.353.0
       with:
         bundler-cache: true
         rubygems: latest
@@ -154,7 +154,7 @@ jobs:
         RUBY_YJIT_ENABLE: 1
       run: bin/rake spec
     - name: Upload code coverage from RSpec
-      uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+      uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
       with:
         fail_ci_if_error: true
         files: ./coverage/coverage.xml
@@ -177,7 +177,7 @@ jobs:
       with:
         persist-credentials: false
     - name: Setup Ruby and install gems
-      uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+      uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1.353.0
       with:
         bundler-cache: true
         rubygems: latest
